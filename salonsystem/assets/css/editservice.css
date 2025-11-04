@@ -1,0 +1,198 @@
+/* ------------------ Global Styles ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------ Top Navbar ------------------ */
+.top-navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.top-navbar .brand h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.user-actions a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.user-actions a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* ------------------ Container & Sidebar ------------------ */
+.container {
+    display: flex;
+    margin-top: 64px;
+    min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    box-shadow: 2px 0 10px rgba(255, 78, 151, 0.1);
+    border-right: 1px solid #ffe4e6;
+}
+
+.sidebar a {
+    display: block;
+    color: #555;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #fffafc;
+    border: 1px solid #ffe4e6;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(255, 78, 151, 0.2);
+    border-color: #ff4e97;
+}
+
+/* ------------------ Main Content ------------------ */
+.dashboard-content {
+    flex: 1;
+    padding: 40px;
+    background: #fffafc;
+}
+
+/* ------------------ Form Card ------------------ */
+.card.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    max-width: 600px;
+}
+
+.card.form-card h2 {
+    color: #ff4e97;
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 25px;
+}
+
+/* ------------------ Form Inputs ------------------ */
+.card.form-card form div {
+    margin-bottom: 20px;
+}
+
+.card.form-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.card.form-card input[type="text"],
+.card.form-card input[type="number"],
+.card.form-card select {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #ffe4e6;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.card.form-card input:focus,
+.card.form-card select:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+}
+
+/* ------------------ Form Buttons ------------------ */
+.card.form-card button,
+.card.form-card .back-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.card.form-card button {
+    background: linear-gradient(135deg, #28a745 0%, #45c35d 100%);
+    color: white;
+}
+
+.card.form-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 201, 176, 0.3);
+}
+
+.card.form-card .back-btn {
+    background: linear-gradient(135deg, #dc3545 0%, #e66771 100%);
+    color: white;
+}
+
+.card.form-card .back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* ------------------ Responsive ------------------ */
+@media (max-width: 768px) {
+    .dashboard-content { padding: 30px 20px; }
+    .card.form-card { padding: 20px; }
+}
+
+@media (max-width: 480px) {
+    .dashboard-content { padding: 20px 15px; }
+    .card.form-card { padding: 15px; }
+    .card.form-card button,
+    .card.form-card .back-btn { width: 100%; margin-bottom: 10px; }
+}

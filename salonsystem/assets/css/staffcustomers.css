@@ -1,0 +1,344 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px; /* Increased padding to create more space below navbar */
+}
+
+/* Navbar Styles (Adapted for Staff Dashboard) */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar h2 {
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.navbar a.active {
+    background: rgba(255,255,255,0.25);
+    font-weight: 600;
+}
+
+/* Page Container */
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-container h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+table:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 78, 151, 0.15);
+}
+
+table thead {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+}
+
+table thead tr:hover {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%) !important;
+}
+
+table th {
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+table td {
+    padding: 15px;
+    border-bottom: 1px solid #ffe4e6;
+    color: #555;
+    font-size: 1rem;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background-color: #fffafc;
+}
+
+/* Email Styling */
+table td:nth-child(4) {
+    color: #ff4e97;
+    font-weight: 500;
+}
+
+/* Phone Styling */
+table td:nth-child(3) {
+    font-family: monospace;
+    color: #555;
+}
+
+/* No Customers Message */
+.page-container p {
+    text-align: center;
+    color: #888;
+    font-style: italic;
+    font-size: 1.1rem;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.page-container p:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 78, 151, 0.15);
+}
+
+/* Customer Card Alternative (Optional Enhancement) */
+.customer-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.customer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 78, 151, 0.15);
+}
+
+.customer-card h3 {
+    color: #ff4e97;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.customer-card p {
+    color: #555;
+    margin: 5px 0;
+    text-align: left;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border: none;
+}
+
+.customer-card p:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .page-container {
+        max-width: 100%;
+    }
+    
+    table {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        padding-top: 90px;
+    }
+    
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 4vw;
+        min-height: auto;
+    }
+    
+    .navbar h2 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+    }
+    
+    .navbar li {
+        width: 100%;
+    }
+    
+    .navbar a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 8px 0;
+    }
+    
+    .page-container {
+        padding: 15px;
+    }
+    
+    .page-container h1 {
+        font-size: 2rem;
+    }
+    
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    table th,
+    table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .page-container p {
+        padding: 30px 15px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 85px;
+    }
+    
+    .navbar {
+        padding: 10px 3vw;
+    }
+    
+    .navbar h2 {
+        font-size: 1.3rem;
+    }
+    
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 6px 0;
+    }
+    
+    .page-container {
+        padding: 10px;
+    }
+    
+    .page-container h1 {
+        font-size: 1.8rem;
+    }
+    
+    table th,
+    table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+    
+    .page-container p {
+        padding: 25px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 320px) {
+    body {
+        padding-top: 80px;
+    }
+    
+    .navbar h2 {
+        font-size: 1.1rem;
+    }
+    
+    .navbar a {
+        font-size: 0.8rem;
+        padding: 5px 0;
+    }
+    
+    .page-container h1 {
+        font-size: 1.5rem;
+    }
+    
+    table th,
+    table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+    }
+    
+    .page-container p {
+        padding: 20px 8px;
+        font-size: 0.8rem;
+    }
+}

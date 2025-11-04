@@ -1,0 +1,534 @@
+/* ------------------ Global Styles ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------ Top Navbar ------------------ */
+.top-navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.top-navbar .brand h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.user-actions a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.user-actions a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* ------------------ Container & Sidebar ------------------ */
+.container {
+    display: flex;
+    margin-top: 64px; /* Account for fixed navbar */
+    min-height: calc(100vh - 64px);
+}
+
+.sidebar {
+    background: white;
+    width: 280px;
+    padding: 30px 20px;
+    box-shadow: 2px 0 10px rgba(255, 78, 151, 0.1);
+    border-right: 1px solid #ffe4e6;
+    flex-shrink: 0;
+}
+
+.sidebar a {
+    display: block;
+    color: #555;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    background-color: #fffafc;
+    border: 1px solid #ffe4e6;
+}
+
+.sidebar a:hover {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(255, 78, 151, 0.2);
+    border-color: #ff4e97;
+}
+
+.sidebar a:active {
+    transform: translateX(2px);
+}
+
+.sidebar a.active {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    border-color: #ff4e97;
+}
+
+/* ------------------ Dashboard Content ------------------ */
+.dashboard-content {
+    flex: 1;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-left: 20px;
+    min-height: calc(100vh - 64px);
+}
+
+.dashboard-content h2 {
+    color: #ff4e97;
+    font-size: 2.2rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ------------------ Form Card ------------------ */
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    margin-bottom: 30px;
+}
+
+.form-card h3 {
+    color: #ff4e97;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ------------------ Form Styles ------------------ */
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+label {
+    color: #555;
+    font-weight: 500;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fffafc;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+    background-color: white;
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 151, 0.3);
+}
+
+/* ------------------ Search and Filter Form Styles ------------------ */
+.card form:not(.form-card form) {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.card form:not(.form-card form) input[type="text"] {
+    flex: 2;
+    min-width: 300px;
+}
+
+.card form:not(.form-card form) select {
+    flex: 1;
+    min-width: 180px;
+}
+
+.card form:not(.form-card form) button[type="submit"] {
+    flex: 0 0 auto;
+    grid-column: auto;
+    justify-self: auto;
+    margin-top: 0;
+    white-space: nowrap;
+}
+
+/* ------------------ Table Styles ------------------ */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(255, 78, 151, 0.1);
+}
+
+table thead {
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+}
+
+table th {
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+}
+
+table tbody tr {
+    border-bottom: 1px solid #ffe4e6;
+    transition: background-color 0.3s ease;
+}
+
+table tbody tr:hover {
+    background-color: #fffafc;
+}
+
+table td {
+    padding: 15px;
+    color: #555;
+    font-size: 0.95rem;
+    border: none;
+}
+
+/* ------------------ Action Links ------------------ */
+table a {
+    color: #ff4e97;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+table a:hover {
+    color: #ff3d8b;
+    background-color: #fff0f5;
+}
+
+table a:first-child {
+    color: #007bff;
+}
+
+table a:first-child:hover {
+    color: #0056b3;
+    background-color: #e3f2fd;
+}
+
+table a:last-child {
+    color: #dc3545;
+}
+
+table a:last-child:hover {
+    color: #c82333;
+    background-color: #f8d7da;
+}
+
+/* ------------------ Card Styles ------------------ */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 78, 151, 0.15);
+}
+
+.card h3 {
+    color: #ff4e97;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ------------------ No Data Message ------------------ */
+table td[colspan] {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+    padding: 40px;
+}
+
+/* ------------------ Flash Messages ------------------ */
+.flash-success {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    color: #155724;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #c3e6cb;
+    font-weight: 500;
+}
+
+.flash-error {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    color: #721c24;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #f5c6cb;
+    font-weight: 500;
+}
+
+/* ------------------ Responsive Design ------------------ */
+@media (max-width: 1024px) {
+    .dashboard-content {
+        margin-left: 15px;
+        padding: 30px;
+    }
+    
+    .form-card form {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .card form:not(.form-card form) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .card form:not(.form-card form) input[type="text"],
+    .card form:not(.form-card form) select {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        margin-top: 60px;
+    }
+    
+    .sidebar {
+        width: 100%;
+        padding: 25px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    .sidebar a {
+        flex: 1;
+        min-width: 150px;
+        text-align: center;
+        padding: 10px 15px;
+        font-size: 1rem;
+        margin-bottom: 0;
+    }
+    
+    .dashboard-content {
+        padding: 30px 20px;
+        margin-left: 0;
+        margin-top: 20px;
+    }
+    
+    .dashboard-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .top-navbar .brand h1 {
+        font-size: 1.5rem;
+    }
+    
+    .user-actions a {
+        font-size: 1rem;
+        padding: 6px 12px;
+    }
+    
+    .form-card {
+        padding: 30px 25px;
+    }
+    
+    .form-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    table th,
+    table td {
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .card {
+        padding: 25px;
+    }
+    
+    .card h3 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-navbar {
+        padding: 0 3vw;
+        min-height: 60px;
+    }
+    
+    .container {
+        margin-top: 60px;
+    }
+    
+    .top-navbar .brand h1 {
+        font-size: 1.3rem;
+    }
+    
+    .user-actions a {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+    
+    .sidebar {
+        padding: 20px 15px;
+    }
+    
+    .sidebar a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        min-width: 120px;
+    }
+    
+    .dashboard-content {
+        padding: 20px 15px;
+    }
+    
+    .dashboard-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .form-card {
+        padding: 25px 20px;
+    }
+    
+    .form-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    table {
+        font-size: 0.85rem;
+    }
+    
+    table th,
+    table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .card h3 {
+        font-size: 1.1rem;
+    }
+    
+    table a {
+        display: block;
+        margin: 2px 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 320px) {
+    .top-navbar .brand h1 {
+        font-size: 1.1rem;
+    }
+    
+    .user-actions a {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    .sidebar a {
+        font-size: 0.8rem;
+        min-width: 100px;
+    }
+    
+    .dashboard-content h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .card h3 {
+        font-size: 1rem;
+    }
+}

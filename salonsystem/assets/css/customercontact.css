@@ -1,0 +1,340 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px; /* Increased padding to create more space below navbar */
+}
+
+/* Navbar Styles */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+    margin-right: 40px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+.navbar a.active {
+    background: rgba(255,255,255,0.25);
+    font-weight: 600;
+}
+
+/* Page Container */
+.page-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-container h1 {
+    color: #ff4e97;
+    font-size: 2.5rem;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Form Styles */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 78, 151, 0.1);
+    border: 1px solid #ffe4e6;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 78, 151, 0.15);
+}
+
+form label {
+    font-weight: 600;
+    color: #555;
+    font-size: 1rem;
+}
+
+form input,
+form textarea {
+    padding: 12px 16px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: white;
+    transition: all 0.3s ease;
+    color: #555;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #bbb;
+    font-style: italic;
+}
+
+form button[type="submit"] {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 151, 0.3);
+}
+
+/* Message Styles */
+.page-container p {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+.page-container p[style*="color: green"] {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.page-container p[style*="color: red"] {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        padding-top: 90px; /* Adjusted for mobile */
+    }
+    
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        padding: 0 4vw;
+    }
+    
+    .navbar .name {
+        font-size: 1.5rem;
+        margin-right: 20px;
+    }
+    
+    .navbar-links {
+        gap: 15px;
+    }
+    
+    .navbar a {
+        font-size: 1rem;
+        padding: 6px 12px;
+    }
+    
+    .navbar .logo {
+        height: 36px;
+        max-width: 36px;
+    }
+    
+    .page-container {
+        padding: 15px;
+    }
+    
+    .page-container h1 {
+        font-size: 2rem;
+    }
+    
+    form {
+        padding: 25px;
+        gap: 12px;
+    }
+    
+    form input,
+    form textarea {
+        padding: 10px 14px;
+        font-size: 0.9rem;
+    }
+    
+    form button[type="submit"] {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 85px; /* Adjusted for mobile */
+    }
+    
+    .navbar {
+        padding: 0 3vw;
+    }
+    
+    .navbar .name {
+        font-size: 1.3rem;
+        margin-right: 15px;
+    }
+    
+    .navbar-links {
+        gap: 10px;
+    }
+    
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+    
+    .page-container {
+        padding: 10px;
+    }
+    
+    .page-container h1 {
+        font-size: 1.8rem;
+    }
+    
+    form {
+        padding: 20px;
+        gap: 10px;
+    }
+    
+    form input,
+    form textarea {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+    
+    form button[type="submit"] {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+    
+    .page-container p {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 320px) {
+    body {
+        padding-top: 80px; /* Adjusted for small mobile */
+    }
+    
+    .navbar .name {
+        font-size: 1.1rem;
+    }
+    
+    .navbar a {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    .page-container {
+        padding: 8px;
+    }
+    
+    .page-container h1 {
+        font-size: 1.5rem;
+    }
+    
+    form {
+        padding: 15px;
+        gap: 8px;
+    }
+    
+    form input,
+    form textarea {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    form button[type="submit"] {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+    
+    .page-container p {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+}

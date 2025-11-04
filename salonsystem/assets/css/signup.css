@@ -1,0 +1,313 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+    min-height: 100vh;
+    padding: 20px;
+    padding-top: 100px; /* Increased padding to create more space below navbar */
+}
+
+/* Navbar Styles */
+.navbar {
+    background: #ffb6d5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vw;
+    box-shadow: 0 2px 8px rgba(255,182,213,0.07);
+    width: 100%;
+    min-height: 64px;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar .logo {
+    height: 48px;
+    width: auto;
+    max-width: 48px;
+    object-fit: contain;
+    margin-right: 4px;
+    display: block;
+}
+
+.navbar .name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+    margin-right: 40px;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.navbar a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    padding: 6px 14px;
+    border-radius: 6px;
+}
+
+.navbar a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* Form Styles */
+form {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(255, 78, 151, 0.1);
+    width: 100%;
+    max-width: 450px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #ffe4e6;
+    margin: 0 auto; /* Center the form */
+    margin-top: 20px; /* Added extra margin on top */
+}
+
+form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(255, 78, 151, 0.15);
+}
+
+h2 {
+    text-align: center;
+    color: #ff4e97;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 600;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffe4e6;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+    background-color: #fffafc;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #ff4e97;
+    box-shadow: 0 0 0 3px rgba(255, 78, 151, 0.1);
+    background-color: white;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff4e97 0%, #ff8eb4 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 78, 151, 0.4);
+    background: linear-gradient(135deg, #ff3d8b 0%, #ff7ba9 100%);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-top: 10px;
+}
+
+a {
+    color: #ff4e97;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #ff3d8b;
+    text-decoration: underline;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        padding-top: 90px; /* Adjusted for mobile */
+    }
+    
+    form {
+        padding: 35px 30px;
+        max-width: 400px;
+        margin-top: 15px; /* Adjusted for mobile */
+    }
+    
+    h2 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+    
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        padding: 0 4vw;
+    }
+    
+    .navbar .name {
+        font-size: 1.5rem;
+        margin-right: 20px;
+    }
+    
+    .navbar-links {
+        gap: 15px;
+    }
+    
+    .navbar a {
+        font-size: 1rem;
+        padding: 6px 12px;
+    }
+    
+    .navbar .logo {
+        height: 36px;
+        max-width: 36px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        padding-top: 85px; /* Adjusted for mobile */
+    }
+    
+    form {
+        padding: 30px 20px;
+        margin: 10px;
+        max-width: 100%;
+        margin-top: 10px; /* Adjusted for mobile */
+    }
+    
+    h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+    
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 10px 12px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    button {
+        padding: 10px;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+    
+    p {
+        font-size: 14px;
+    }
+    
+    .navbar {
+        padding: 0 3vw;
+    }
+    
+    .navbar .name {
+        font-size: 1.3rem;
+        margin-right: 15px;
+    }
+    
+    .navbar-links {
+        gap: 10px;
+    }
+    
+    .navbar a {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+}
+
+@media (max-width: 320px) {
+    body {
+        padding-top: 80px; /* Adjusted for small mobile */
+    }
+    
+    form {
+        padding: 25px 15px;
+        margin-top: 5px; /* Adjusted for small mobile */
+    }
+    
+    h2 {
+        font-size: 22px;
+    }
+    
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"] {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    
+    button {
+        padding: 8px;
+        font-size: 13px;
+    }
+    
+    .navbar .name {
+        font-size: 1.1rem;
+    }
+    
+    .navbar a {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+}
